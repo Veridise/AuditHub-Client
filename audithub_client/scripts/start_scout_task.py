@@ -52,8 +52,9 @@ def start_scout_task(
 
     resume:
         Resume a Scout task by providing the id of the previous task to resume.
-        When resuming a task, please ensure that all parameters (input_limit, etc),
-        besides the budget, are exactly the same as the ones for the previous task.
+        When resuming a task, please note that all parameters (input_limit, etc),
+        besides the budget, will be ignored, as AuditHub will reuse the ones from
+        the previous task.
 
     input_limit:
         Source files to process, with paths relative to the version root.
