@@ -33,6 +33,7 @@ def start_scout_task(
     version_id: VersionIdType,
     budget: str,
     name: TaskNameType = None,
+    resume: Optional[int] = None,
     input_limit: Annotated[
         Optional[list[str]], Parameter(consume_multiple=True, negative_iterable=())
     ] = None,
@@ -48,6 +49,12 @@ def start_scout_task(
     ----------
     budget:
         The name of the budget class to use. For valid names, run `ah get-configuration ai_budgets`.
+
+    resume:
+        Resume a Scout task by providing the id of the previous task to resume.
+        When resuming a task, please note that all parameters (input_limit, etc),
+        besides the budget, will be ignored, as AuditHub will reuse the ones from
+        the previous task.
 
     input_limit:
         Source files to process, with paths relative to the version root.
@@ -70,6 +77,7 @@ def start_scout_task(
             version_id=version_id,
             budget=budget,
             name=name,
+            previous_task_id=resume,
             parameters=ScoutParameters(
                 input_limit=input_limit,
                 extra_context=extra_context,

@@ -25,6 +25,7 @@ class StartScoutTaskArgs:
     budget: str
     parameters: ScoutParameters
     name: Optional[str] = None
+    previous_task_id: Optional[int] = None
 
 
 def api_start_scout_task(context: AuditHubContext, input: StartScoutTaskArgs):
@@ -35,6 +36,8 @@ def api_start_scout_task(context: AuditHubContext, input: StartScoutTaskArgs):
     }
     if input.name is not None:
         data["name"] = input.name
+    if input.previous_task_id is not None:
+        data["previous_task_id"] = str(input.previous_task_id)
 
     response = authentication_retry(
         context,
